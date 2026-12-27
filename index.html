@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReplyLab (리플라이랩) — 인스타 DM·카톡 문의를 3초 만에 응대하는 AI 자동화</title>
+  <meta name="description" content="야간·주말 DM 놓치다 고객을 뺏기고 계신가요? ReplyLab은 인스타 DM·댓글·카카오톡 채널 문의를 3초 만에 응대하고 주문을 구글 시트에 자동 정리하는 B2B AI CS 자동화 스튜디오입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="ReplyLab (리플라이랩) — 인스타 DM·카톡 문의를 3초 만에 응대하는 AI 자동화">
+  <meta property="og:description" content="반복 문의는 AI가 3초 만에, 주문은 구글 시트에 자동으로. 메타 공식 API 기반 B2B DM 자동화 스튜디오.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M9 10.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-5.5L12 24v-3.5H9A1.5 1.5 0 0 1 7.5 19v-7A1.5 1.5 0 0 1 9 10.5Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://shifox8.github.io/replylab-b2b/">
+  <meta property="og:url" content="https://shifox8.github.io/replylab-b2b/">
+  <meta property="og:image" content="https://shifox8.github.io/replylab-b2b/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReplyLab (리플라이랩) — 인스타 DM·카톡 문의를 3초 만에 응대하는 AI 자동화">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="ReplyLab 홈으로">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#1D4ED8"/>
+            <path d="M9 10.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-5.5L12 24v-3.5H9A1.5 1.5 0 0 1 7.5 19v-7A1.5 1.5 0 0 1 9 10.5Z" fill="#fff"/>
+            <path d="M12 15.5h5.4M15.7 13.4l2.2 2.1-2.2 2.1" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-text" data-brand>ReplyLab</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#problem" data-nav>해결하는 문제</a>
+        <a href="#how-it-works" data-nav>작동 방식</a>
+        <a href="#cases" data-nav>구축 사례</a>
+        <a href="#pricing" data-nav>요금제</a>
+      </nav>
+
+      <a class="btn btn-dark btn-sm header-cta" href="#contact">무료 진단 문의</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <svg class="icon-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="container mobile-nav" aria-label="모바일 메뉴">
+        <a href="#problem">해결하는 문제</a>
+        <a href="#how-it-works">작동 방식</a>
+        <a href="#cases">구축 사례</a>
+        <a href="#pricing">요금제</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a class="btn btn-brand btn-block" href="#contact">무료 진단 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>AI CS · DM 자동화 스튜디오</p>
+          <h1 id="heroTitle">야간·주말 DM 놓치다<br>고객을 뺏기고 계신가요?</h1>
+          <p class="hero-sub">인스타 DM·카톡 문의를 <span class="hl">3초 만에</span> 응대하는 AI 자동화</p>
+          <p class="hero-desc">사이즈·가격·교환·입금 확인 같은 반복 문의를 AI가 대신 응대하고, 주문 정보는 구글 시트에 자동으로 쌓입니다. 메타 공식 API로 계정 정지 걱정 없이 구축합니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-dark btn-lg" href="#contact">
+              무료 자동화 진단 신청
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#simulator" id="heroDemoBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.4L4 20l1.2-4.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+              작동 예시 보기
+            </a>
+          </div>
+          <ul class="hero-checks" aria-label="핵심 특징">
+            <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Meta 공식 API 기반</li>
+            <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>영업일 5~10일 구축</li>
+            <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>상담·진단 무료</li>
+          </ul>
+        </div>
+
+        <!-- Interactive DM simulator -->
+        <div class="hero-demo" id="simulator">
+          <div class="sim-card" id="simCard" role="group" aria-label="인스타그램 DM 자동응답 시뮬레이터">
+            <div class="sim-head">
+              <span class="sim-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.4L4 20l1.2-4.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+              </span>
+              <span class="sim-id">
+                <span class="sim-name">replylab.demo</span>
+                <span class="sim-status"><span class="sim-dot" aria-hidden="true"></span>예시 브랜드 · 자동응답 활성</span>
+              </span>
+              <span class="sim-badge">LIVE DEMO</span>
+            </div>
+
+            <div class="sim-chat" id="simChat" role="log" aria-live="polite" aria-label="DM 대화 내용"></div>
+
+            <div class="sim-quick">
+              <p class="sim-quick-label" id="simQuickLabel">고객이 보낸 질문을 선택해 보세요</p>
+              <div class="sim-quick-btns" id="simQuick" role="group" aria-labelledby="simQuickLabel">
+                <button type="button" class="chip-btn" data-scenario="size">사이즈 문의</button>
+                <button type="button" class="chip-btn" data-scenario="price">가격/링크</button>
+                <button type="button" class="chip-btn" data-scenario="exchange">교환·반품</button>
+                <button type="button" class="chip-btn" data-scenario="payment">입금 확인</button>
+              </div>
+              <div class="sim-foot">
+                <span>실제 상담 흐름을 재현한 데모 · 응답 3초 이내</span>
+                <button type="button" class="sim-reset" id="simReset">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+                  대화 초기화
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 PROBLEM / BEFORE-AFTER ================= -->
+    <section class="section" id="problem" aria-labelledby="problemTitle">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-eyebrow"><span class="sec-no">01</span><span class="sec-rule" aria-hidden="true"></span>해결하는 문제</p>
+          <h2 id="problemTitle">응대가 늦어질수록, 고객은 조용히 다른 곳에서 삽니다.</h2>
+          <p class="sec-lead">인스타 DM·카톡 문의는 짧게 끝날 것 같지만, 실제로는 하루 수십 번의 알림 확인과 반복 입력을 만듭니다. 늦은 답장 한 번이 구매를 다른 곳에서 끝내게 합니다.</p>
+        </header>
+
+        <div class="compare-grid">
+          <article class="compare-col compare-before reveal" aria-label="지금: 사람이 직접 응대">
+            <header class="compare-head">
+              <span class="compare-tag compare-tag-before">Before</span>
+              <h3>지금 — 사람이 직접 응대</h3>
+            </header>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-ico ico-before" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><span class="compare-label">첫 응답 속도</span><strong>평균 2시간 이상</strong><p>알림을 확인할 때마다 밀린 순서대로 답장</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-before" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><span class="compare-label">야간·주말 문의</span><strong>다음 날 확인</strong><p>그사이 고객은 이미 다른 브랜드에서 결제</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-before" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><span class="compare-label">반복 CS</span><strong>사이즈·가격·입금 확인을 매번 수기로</strong><p>같은 질문에 하루 수십 번 답장</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-before" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><span class="compare-label">주문 정리</span><strong>DM·메모·엑셀에 흩어짐</strong><p>주문을 옮겨 적다 누락·중복 발생</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-before" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><span class="compare-label">응대 비용</span><strong>채용·교육에 추가 인건비</strong><p>야간 인력까지 두기엔 부담</p></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-col compare-after reveal" aria-label="ReplyLab 도입 후: AI 자동 응대">
+            <header class="compare-head">
+              <span class="compare-tag compare-tag-after">After</span>
+              <h3>ReplyLab 도입 후 — AI 자동 응대</h3>
+            </header>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-ico ico-after" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><span class="compare-label">첫 응답 속도</span><strong>3초 이내</strong><p>문의가 들어오는 즉시 자동 응답</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-after" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><span class="compare-label">야간·주말 문의</span><strong>24시간 즉시 응대</strong><p>새벽·주말에도 같은 응대 품질</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-after" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><span class="compare-label">반복 CS</span><strong>FAQ 20종 · 상품 DB 자동 답변</strong><p>문의 의도를 파악해 근거 자료와 함께 응답</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-after" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><span class="compare-label">주문 정리</span><strong>구글 시트에 자동 적재</strong><p>주문번호·입금 확인까지 자동 기록</p></div>
+              </li>
+              <li>
+                <span class="compare-ico ico-after" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><span class="compare-label">응대 비용</span><strong>월 15만 원대 관리비</strong><p>스타터 월 관리 기준 · 사람은 예외 상황만 처리</p></div>
+              </li>
+            </ul>
+          </article>
+        </div>
+        <p class="footnote reveal">* 수동 응대 ‘평균 2시간’은 업무 시간 중 1~2시간마다 알림을 확인하는 일반적인 소규모 브랜드 환경을 기준으로 한 예시입니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= 02 HOW IT WORKS ================= -->
+    <section class="section section-soft" id="how-it-works" aria-labelledby="howTitle">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-eyebrow"><span class="sec-no">02</span><span class="sec-rule" aria-hidden="true"></span>작동 방식</p>
+          <h2 id="howTitle">문의가 들어오면, 사람이 개입하지 않아도 한 줄로 끝납니다.</h2>
+          <p class="sec-lead">고객이 어디로 문의해도 응대 → 기록 → 알림까지 같은 흐름으로 이어집니다. 사람은 AI가 넘겨준 예외 상황만 처리하면 됩니다.</p>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal">
+            <span class="step-no">01</span>
+            <h3>문의 수신</h3>
+            <p>인스타 DM·댓글, 카카오톡 채널, 주문 폼으로 들어오는 문의를 한 곳에서 받습니다.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-no">02</span>
+            <h3>의도 분류</h3>
+            <p>키워드 규칙과 AI 문맥 판단으로 사이즈·가격·교환·입금 확인 등 문의 유형을 나눕니다.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-no">03</span>
+            <h3>즉시 응답</h3>
+            <p>FAQ·상품 DB·재고 정보를 근거로 3초 이내 답변하고, 필요하면 상품 카드·주문 폼을 함께 보냅니다.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-no">04</span>
+            <h3>기록 · 알림</h3>
+            <p>주문·문의는 구글 시트에 자동 적재하고, 사람 확인이 꼭 필요한 문의만 담당자에게 넘깁니다.</p>
+          </li>
+        </ol>
+
+        <div class="flow-panel reveal" aria-label="자동화 데이터 흐름">
+          <div class="flow-node">
+            <span class="flow-kicker">INPUT · 문의가 들어오는 곳</span>
+            <ul class="flow-chips">
+              <li>Instagram DM</li>
+              <li>댓글 키워드</li>
+              <li>카카오톡 채널</li>
+              <li>주문 폼</li>
+            </ul>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <div class="flow-node flow-node-core">
+            <span class="flow-kicker">ENGINE · ReplyLab 자동응대</span>
+            <ul class="flow-chips">
+              <li>FAQ 20종 규칙</li>
+              <li>AI 문맥 분류</li>
+              <li>상품 · 재고 DB</li>
+              <li>개인정보 마스킹</li>
+            </ul>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <div class="flow-node">
+            <span class="flow-kicker">OUTPUT · 바로 나가는 것</span>
+            <ul class="flow-chips">
+              <li>3초 내 답변</li>
+              <li>상품 · 주문 카드</li>
+              <li>구글 시트 기록</li>
+              <li>담당자 알림</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 CHANNELS ================= -->
+    <section class="section" id="channels" aria-labelledby="channelsTitle">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-eyebrow"><span class="sec-no">03</span><span class="sec-rule" aria-hidden="true"></span>지원 채널 · 구축 범위</p>
+          <h2 id="channelsTitle">지금 쓰고 있는 채널 그대로, 자동화만 얹습니다.</h2>
+          <p class="sec-lead">새 앱을 설치하거나 고객을 다른 채널로 옮길 필요가 없습니다. 반복 문의가 가장 많은 곳부터 순서대로 붙이면 됩니다.</p>
+        </header>
+
+        <div class="cards-grid cards-4">
+          <article class="feature-card reveal">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3>Instagram DM 자동응답</h3>
+            <p>프로필·릴스에서 들어온 DM을 문맥에 맞게 즉시 응답합니다. 사진·릴스 링크로 온 상품 문의도 인식합니다.</p>
+            <ul class="tag-row" aria-label="주요 특징"><li>Meta 공식 API</li><li>24시간 응대</li></ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.4L4 20l1.2-4.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 11.5h7M12 8v7"/></svg>
+            </span>
+            <h3>인스타 댓글 → 자동 DM</h3>
+            <p>릴스·피드 댓글에 키워드가 달리면 Private Reply로 상품 카드 DM을 자동으로 보내 드립니다.</p>
+            <ul class="tag-row" aria-label="주요 특징"><li>키워드 트리거</li><li>Private Reply</li></ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-4.4 0-8 2.9-8 6.5 0 2.1 1.2 4 3.1 5.2-.2.9-.7 2.3-1.4 3.2 1.7-.2 3.4-.9 4.4-1.5.6.1 1.3.2 1.9.2 4.4 0 8-2.9 8-6.5S16.4 4 12 4Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
+            </span>
+            <h3>카카오톡 채널 상담</h3>
+            <p>채널 챗봇과 FAQ·주문 조회를 연결해 영업시간 외 문의도 놓치지 않습니다. 상담사 연결이 필요한 문의는 넘겨 드립니다.</p>
+            <ul class="tag-row" aria-label="주요 특징"><li>카카오 오픈빌더</li><li>자동 에스컬레이션</li></ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>
+            </span>
+            <h3>구글 시트 · 주문 폼 자동 연동</h3>
+            <p>고객이 입력한 주문서를 구글 시트에 실시간 적재합니다. 주문번호 자동 발급, 재고 차감, 입금 안내까지 한 줄로 정리됩니다.</p>
+            <ul class="tag-row" aria-label="주요 특징"><li>Google Sheets</li><li>Apps Script</li></ul>
+          </article>
+        </div>
+        <p class="footnote reveal">사용 중인 쇼핑몰·ERP 연동이나 멀티 채널 통합은 커스텀 범위에서 협의해 구축합니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= 04 CASES ================= -->
+    <section class="section section-soft" id="cases" aria-labelledby="casesTitle">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-eyebrow"><span class="sec-no">04</span><span class="sec-rule" aria-hidden="true"></span>구축 사례 · 라이브 데모</p>
+          <h2 id="casesTitle">가상의 실적 대신, 직접 만든 것만 보여 드립니다.</h2>
+          <p class="sec-lead">아래 사례는 지어낸 고객사나 수치가 아닙니다. 직접 구축하고 실제 계정·시트에 연결해 검증한 내부 프로젝트입니다.</p>
+        </header>
+
+        <article class="case-card reveal">
+          <div class="case-top">
+            <span class="case-no">CASE 01</span>
+            <span class="case-pill">내부 구축 사례</span>
+          </div>
+          <h3 class="case-title">FitIt — 인스타 옷 찾기 AI DM 자동응답</h3>
+          <p class="case-sub">인스타 DM·댓글 트리거 자동 답장 + 상품 최저가 탐색 아키텍처</p>
+          <p class="case-lead">인스타그램 옷 찾기 AI 계정 <strong>@fitit.ai.kr</strong>에 실제로 연동해 검증한 내부 프로토타입입니다. 고객이 릴스 댓글에 키워드를 남기거나 DM으로 옷 사진·릴스 링크를 보내면, 상품을 인식해 최저가 3곳을 상품 카드로 답장합니다.</p>
+
+          <ol class="case-flow" aria-label="처리 흐름">
+            <li class="case-step"><span>01</span>댓글 키워드 감지</li>
+            <li class="case-step"><span>02</span>Private Reply 발송</li>
+            <li class="case-step"><span>03</span>사진·릴스 링크 수신</li>
+            <li class="case-step"><span>04</span>Vision 상품 인식</li>
+            <li class="case-step"><span>05</span>브랜드 별칭 매핑</li>
+            <li class="case-step"><span>06</span>최저가 검색</li>
+            <li class="case-step"><span>07</span>상품 카드 3곳 답장</li>
+          </ol>
+
+          <div class="case-body">
+            <div>
+              <h4 class="case-h4">구축 포인트</h4>
+              <ul class="check-list">
+                <li>Meta 공식 Graph API 메시지 웹훅 + <code>subscribed_apps</code>(messages) 기반 — 비공식 자동화 툴 미사용</li>
+                <li>댓글 키워드 10종(옷·링크·가격·어디 등) 감지 → Private Reply로 DM 자동 발송</li>
+                <li>사진·릴스 링크 수신 → Gemini Vision으로 아이템 인식 → 브랜드 별칭 약 60종 매핑</li>
+                <li>5,000원 미만 초저가 제외 후 최저가 3곳을 상품 카드로 정리해 답장</li>
+                <li>FastAPI(Render) + GitHub Pages 로딩 페이지로 서버 절전 구간 대응</li>
+                <li>글자만 온 DM에는 안내문 자동 응답, 사진·링크에는 상품 카드 응답</li>
+              </ul>
+            </div>
+            <aside class="case-side" aria-label="프로젝트 정보">
+              <dl class="case-meta">
+                <div><dt>구분</dt><dd>자체 구축 사례<br><span>(외부 고객사 아님)</span></dd></div>
+                <div><dt>채널</dt><dd>Instagram DM · 댓글</dd></div>
+                <div><dt>구축 시기</dt><dd>2026. 12</dd></div>
+              </dl>
+              <h4 class="case-h4">기술 스택</h4>
+              <ul class="tag-row tag-row-wrap">
+                <li>Meta Graph API</li>
+                <li>Webhook</li>
+                <li>Gemini Vision</li>
+                <li>Google Lens 검색</li>
+                <li>FastAPI</li>
+                <li>GitHub Pages</li>
+              </ul>
+            </aside>
+          </div>
+          <p class="case-footnote">* 실제 계정 연동과 DM 응답까지 검증한 자체 구축 사례이며, 외부 고객 실적 수치는 포함하지 않습니다.</p>
+        </article>
+
+        <article class="case-card reveal">
+          <div class="case-top">
+            <span class="case-no">CASE 02</span>
+            <span class="case-pill">내부 프로토타입</span>
+          </div>
+          <h3 class="case-title">당근 · 소상공인 주문 자동화</h3>
+          <p class="case-sub">고객 입력 → 구글 시트 실시간 적재 → 입금 안내 자동화</p>
+          <p class="case-lead">당근마켓 의류 판매용으로 제작한 주문 폼 프로토타입입니다. 고객이 모바일 주문서에서 옵션·수량을 고르면 재고를 실시간으로 확인하고, 주문이 들어오는 즉시 구글 시트에 기록되며 주문번호와 무통장입금 안내가 자동으로 발급됩니다.</p>
+
+          <ol class="case-flow" aria-label="처리 흐름">
+            <li class="case-step"><span>01</span>고객 주문 입력</li>
+            <li class="case-step"><span>02</span>재고 실시간 확인</li>
+            <li class="case-step"><span>03</span>동시 주문 잠금 처리</li>
+            <li class="case-step"><span>04</span>구글 시트 자동 기록</li>
+            <li class="case-step"><span>05</span>주문번호 발급</li>
+            <li class="case-step"><span>06</span>입금 안내 자동 표시</li>
+          </ol>
+
+          <div class="case-body">
+            <div>
+              <h4 class="case-h4">구축 포인트</h4>
+              <ul class="check-list">
+                <li>Google Apps Script + Google Sheets 연동 — ‘재고관리’·‘주문내역’ 2개 시트 자동 정리</li>
+                <li>주문번호 자동 발급 <code>ORD-YYYYMMDD-0001</code> · <code>requestId</code> 기반 중복 제출 방지</li>
+                <li><code>LockService</code>로 동시 주문 충돌을 막아 재고 초과 판매 방지</li>
+                <li>모바일 우선 주문 폼 · 옵션(색상/사이즈) · 장바구니 · 25초 자동 재고 갱신</li>
+                <li>주문 완료 화면에 무통장입금 안내와 주문번호 자동 표시</li>
+                <li>주문 1건이 들어오면 시트에 바로 1행이 추가되어 수기 정리가 필요 없음</li>
+              </ul>
+            </div>
+            <aside class="case-side" aria-label="프로젝트 정보">
+              <dl class="case-meta">
+                <div><dt>구분</dt><dd>내부 프로토타입<br><span>(소상공인 주문 자동화)</span></dd></div>
+                <div><dt>채널</dt><dd>주문 폼 · Google Sheets</dd></div>
+                <div><dt>구축 시기</dt><dd>2026. 12</dd></div>
+              </dl>
+              <h4 class="case-h4">기술 스택</h4>
+              <ul class="tag-row tag-row-wrap">
+                <li>Google Apps Script</li>
+                <li>Google Sheets</li>
+                <li>HTML / JS</li>
+                <li>LockService</li>
+              </ul>
+            </aside>
+          </div>
+          <p class="case-footnote">* 당근마켓 의류 판매용으로 제작·검증한 내부 프로토타입이며, 실제 매출·주문 실적 수치는 포함하지 않습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 05 PRICING ================= -->
+    <section class="section" id="pricing" aria-labelledby="pricingTitle">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="sec-eyebrow"><span class="sec-no">05</span><span class="sec-rule" aria-hidden="true"></span>요금제</p>
+          <h2 id="pricingTitle">가격은 투명하게. 시작은 작게, 필요할 때 넓게.</h2>
+          <p class="sec-lead">구축 비용과 월 관리비를 분리해 안내합니다. 모든 금액은 VAT 별도이며, 범위 확정 후 항목별 견적서를 드립니다.</p>
+        </header>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="price-head">
+              <h3 class="price-name">Starter <span>스타터</span></h3>
+              <p class="price-desc">인스타 댓글·DM 응대를 가장 가볍게 시작</p>
+            </div>
+            <div class="price-block">
+              <p class="price-amount">89만 원</p>
+              <p class="price-note">일회성 구축</p>
+            </div>
+            <p class="price-monthly">월 관리 <strong>15만 원</strong></p>
+            <ul class="price-features">
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>인스타 댓글 → DM 자동 발송</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>FAQ 20종 자동응답 시나리오</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>영업시간 외 안내 메시지</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>구축 후 2주 무상 점검</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>월 관리: 모니터링 · 문구 수정 월 2회</li>
+            </ul>
+            <a class="btn btn-outline btn-block price-cta" href="#contact" data-plan-cta="Starter (스타터)">스타터로 문의하기</a>
+          </article>
+
+          <article class="price-card price-card-featured reveal">
+            <span class="price-badge">추천</span>
+            <div class="price-head">
+              <h3 class="price-name">Growth <span>그로스</span></h3>
+              <p class="price-desc">AI 문맥 응대 + 상품·재고 DB · 주문 자동 수집</p>
+            </div>
+            <div class="price-block">
+              <p class="price-amount">189만 원</p>
+              <p class="price-note">일회성 구축</p>
+            </div>
+            <p class="price-monthly">월 관리 <strong>29만 원</strong></p>
+            <ul class="price-features">
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>스타터의 모든 구성</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AI 문맥 응대 (단순 키워드 이상의 질문)</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>상품·재고 DB 연동 (가격·사이즈·재고 조회)</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>주문서 · 구글 시트 자동 수집</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>댓글 트리거 → 상품 카드 DM</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>월 관리: 문구·상품 정보 업데이트, 오류 대응</li>
+            </ul>
+            <a class="btn btn-brand btn-block price-cta" href="#contact" data-plan-cta="Growth (그로스)">그로스로 문의하기</a>
+          </article>
+
+          <article class="price-card reveal">
+            <div class="price-head">
+              <h3 class="price-name">Custom <span>커스텀</span></h3>
+              <p class="price-desc">멀티 채널 · ERP 연동 · 보안 점검까지</p>
+            </div>
+            <div class="price-block">
+              <p class="price-amount">별도 협의</p>
+              <p class="price-note">300만 원~</p>
+            </div>
+            <p class="price-monthly">월 관리 <strong>별도 협의</strong></p>
+            <ul class="price-features">
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>멀티 채널 (인스타 + 카톡 + 웹)</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ERP · 사내 슬랙 연동</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>맞춤 관리자 대시보드</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>개인정보 처리 흐름 · 접근 권한 보안 점검</li>
+              <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>우선 지원 (영업일 응답)</li>
+            </ul>
+            <a class="btn btn-outline btn-block price-cta" href="#contact" data-plan-cta="Custom (커스텀)">커스텀 상담하기</a>
+          </article>
+        </div>
+
+        <div class="trust-band reveal">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 2.9 7.8 7 9.5 4.1-1.7 7-5 7-9.5V6l-7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <div>
+            <p class="trust-title">정보보호 전공 기반의 최소 권한 · 개인정보 마스킹 설계</p>
+            <p class="trust-desc">상담·주문에 필요한 최소 정보만 수집하고, 연락처·주소는 마스킹 저장을 기본으로 합니다. 데이터는 고객사 명의의 구글 계정에만 적재하며, 계정 비밀번호는 요구하지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 FAQ ================= -->
+    <section class="section section-soft" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq-layout">
+        <header class="sec-head faq-head reveal">
+          <p class="sec-eyebrow"><span class="sec-no">06</span><span class="sec-rule" aria-hidden="true"></span>자주 묻는 질문</p>
+          <h2 id="faqTitle">도입 전에 가장 많이 묻는 다섯 가지</h2>
+          <p class="sec-lead">여기에 없는 질문은 아래 무료 진단 신청서의 ‘궁금한 점’에 남겨 주시면 답장 때 함께 정리해 드립니다.</p>
+        </header>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-p1" id="faq-q1">
+                <span>메타 공식 API를 사용하나요? 계정 정지 걱정은 없나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p1" role="region" aria-labelledby="faq-q1" inert>
+              <div><p>네. 인스타그램 DM·댓글 자동화는 비공식 매크로나 외부 자동화 툴이 아니라 Meta 공식 Graph API(Instagram Messaging, Private Reply) 기반으로 구축합니다. 계정 비밀번호를 받아 보관하지 않으며, 계정 정지 리스크가 있는 우회 방식은 사용하지 않습니다. 메타 앱 심사·권한 승인이 필요한 경우에도 절차를 함께 안내해 드립니다.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-p2" id="faq-q2">
+                <span>구축 기간은 얼마나 걸리나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p2" role="region" aria-labelledby="faq-q2" inert>
+              <div><p>상담과 범위 확정 후 결제일 기준으로 스타터는 영업일 5일 내외, 그로스는 영업일 7~10일 내외입니다. 상담 → 범위 확정 → 계약 → 구축 → 테스트 → 오픈 순서로 진행하며, FAQ·상품 정보 자료만 준비해 주시면 나머지는 저희가 만듭니다.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-p3" id="faq-q3">
+                <span>고객 개인정보는 안전하게 관리되나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p3" role="region" aria-labelledby="faq-q3" inert>
+              <div><p>상담·주문에 필요한 최소한의 정보만 수집하고, 연락처·주소 같은 민감 항목은 마스킹 저장을 기본으로 설계합니다. 데이터는 고객사 명의의 Google 계정(구글 시트 등)에만 적재하며 저희가 별도 서버에 축적하지 않습니다. 정보보호학과 전공 지식을 바탕으로 최소 권한 원칙과 접근 분리를 적용합니다.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-p4" id="faq-q4">
+                <span>구축 후 수정이나 유지보수는 어떻게 되나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p4" role="region" aria-labelledby="faq-q4" inert>
+              <div><p>월 관리 요금에 모니터링, 응답 문구 수정(월 2회), FAQ·상품 정보 업데이트, 장애 대응이 포함됩니다. 관리 범위를 넘어서는 새 기능이나 새 채널 추가는 별도 견적으로 먼저 안내드린 뒤 진행하므로, 예상치 못한 추가 비용이 생기지 않습니다.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-h">
+              <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-p5" id="faq-q5">
+                <span>사업자가 휴업 중이거나 사업자등록이 없어도 계약할 수 있나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-p5" role="region" aria-labelledby="faq-q5" inert>
+              <div><p>네. 첫 프로젝트는 프로젝트 단위 용역 계약으로 진행하며, 사업자 재개나 세금계산서 발행이 필요할 때는 계약 전에 방식과 일정을 함께 정리합니다. 계약금·잔금 구조와 일정은 범위 확정 후 견적서에 명시해 드리고, 상담·진단은 무료입니다.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07 CONTACT ================= -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="container contact-layout">
+        <div class="contact-info reveal">
+          <p class="sec-eyebrow"><span class="sec-no">07</span><span class="sec-rule" aria-hidden="true"></span>무료 진단 · 견적 문의</p>
+          <h2 id="contactTitle">지금 쓰는 채널과 문의 건수만 알려 주세요.</h2>
+          <p class="sec-lead">영업일 기준 1일 이내에 무료 진단과 함께 필요한 범위·견적을 정리해 답장드립니다.</p>
+
+          <div class="email-box">
+            <div>
+              <span class="email-label">이메일로 바로 문의</span>
+              <a class="email-link" href="mailto:seednovel86@gmail.com" data-email-link>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+                <span data-email-text>seednovel86@gmail.com</span>
+              </a>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn" data-copy="seednovel86@gmail.com">복사</button>
+          </div>
+
+          <ol class="process-list">
+            <li><span class="process-no">01</span><div><strong>신청서 접수</strong><p>보내주신 내용을 확인합니다.</p></div></li>
+            <li><span class="process-no">02</span><div><strong>무료 진단 회신</strong><p>영업일 1일 이내, 부족한 자동화 지점과 예상 범위를 정리해 드립니다.</p></div></li>
+            <li><span class="process-no">03</span><div><strong>범위 · 견적 확정</strong><p>항목별 견적서와 일정표를 공유합니다.</p></div></li>
+            <li><span class="process-no">04</span><div><strong>계약 · 구축</strong><p>결제 후 영업일 5~10일 내 구축 · 테스트 · 오픈.</p></div></li>
+          </ol>
+          <p class="contact-note">급한 문의는 메일 제목에 [급함]을 붙여 주세요.</p>
+        </div>
+
+        <div class="form-wrap reveal">
+          <form id="leadForm" class="form-card" novalidate aria-labelledby="formTitle">
+            <div class="form-head">
+              <h3 id="formTitle">무료 진단 · 견적 신청서</h3>
+              <p><span class="req">*</span> 표시는 필수 입력 항목입니다.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="company">회사 · 브랜드명 <span class="req" aria-hidden="true">*</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" maxlength="80" placeholder="예: 데일리룩 스튜디오" required aria-describedby="company-error">
+                <p class="field-error" id="company-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="contactInfo">담당자 이메일 또는 연락처 <span class="req" aria-hidden="true">*</span></label>
+                <input id="contactInfo" name="contactInfo" type="text" autocomplete="email" maxlength="80" placeholder="name@brand.com 또는 연락처" required aria-describedby="contactInfo-error">
+                <p class="field-error" id="contactInfo-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="industry">업종 <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="industry" name="industry" required aria-describedby="industry-error">
+                    <option value="">선택해 주세요</option>
+                    <option value="의류·패션">의류 · 패션</option>
+                    <option value="뷰티">뷰티</option>
+                    <option value="리빙·생활">리빙 · 생활</option>
+                    <option value="학원·교육">학원 · 교육</option>
+                    <option value="기타">기타</option>
+                  </select>
+                </div>
+                <p class="field-error" id="industry-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="volume">월 평균 문의 건수 <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="volume" name="volume" required aria-describedby="volume-error">
+                    <option value="">선택해 주세요</option>
+                    <option value="100건 미만">100건 미만</option>
+                    <option value="100~500건">100 ~ 500건</option>
+                    <option value="500~2,000건">500 ~ 2,000건</option>
+                    <option value="2,000건 이상">2,000건 이상</option>
+                    <option value="아직 모름">아직 모름</option>
+                  </select>
+                </div>
+                <p class="field-error" id="volume-error" hidden></p>
+              </div>
+
+              <fieldset class="field field-full" aria-describedby="channels-error">
+                <legend>희망 채널 <span class="req" aria-hidden="true">*</span> <span class="legend-hint">여러 개 선택 가능</span></legend>
+                <div class="check-grid">
+                  <label class="check-chip">
+                    <input type="checkbox" name="channels" value="Instagram DM">
+                    <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Instagram DM</span>
+                  </label>
+                  <label class="check-chip">
+                    <input type="checkbox" name="channels" value="인스타 댓글 자동 DM">
+                    <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>인스타 댓글 자동 DM</span>
+                  </label>
+                  <label class="check-chip">
+                    <input type="checkbox" name="channels" value="카카오톡 채널">
+                    <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>카카오톡 채널</span>
+                  </label>
+                  <label class="check-chip">
+                    <input type="checkbox" name="channels" value="구글 시트·주문 폼">
+                    <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>구글 시트 · 주문 폼</span>
+                  </label>
+                </div>
+                <p class="field-error" id="channels-error" hidden></p>
+              </fieldset>
+
+              <div class="field field-full">
+                <label for="plan">관심 플랜 <span class="opt">선택</span></label>
+                <div class="select-wrap">
+                  <select id="plan" name="plan">
+                    <option value="">아직 정하지 않았어요</option>
+                    <option value="Starter (스타터)">Starter · 스타터</option>
+                    <option value="Growth (그로스)">Growth · 그로스 (추천)</option>
+                    <option value="Custom (커스텀)">Custom · 커스텀</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field field-full">
+                <label for="message">궁금한 점 <span class="opt">선택</span></label>
+                <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="현재 운영 중인 채널, 가장 불편한 점, 원하는 자동화 범위 등을 자유롭게 적어 주세요."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-brand btn-lg btn-block form-submit" id="submitBtn">
+              <span class="submit-label">무료 진단 · 견적 신청서 제출</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="form-note">입력하신 정보는 무료 진단·견적 안내 목적으로만 사용되며, 상담 종료 후 지체 없이 파기합니다. 제출 후 요약 카드가 열리고 메일 앱으로 바로 보낼 수 있어요.</p>
+          </form>
+
+          <div class="inline-receipt" id="inlineReceipt" hidden aria-live="polite">
+            <div class="inline-receipt-head">
+              <span class="summary-tag summary-tag-ok">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                신청서 준비 완료
+              </span>
+              <button type="button" class="text-btn" id="inlineEditBtn">내용 수정하기</button>
+            </div>
+            <p class="inline-receipt-desc" id="inlineReceiptDesc"></p>
+            <dl class="summary-list" id="inlineSummaryList"></dl>
+            <div class="inline-receipt-actions">
+              <a class="btn btn-brand btn-sm" id="inlineMailBtn" href="mailto:seednovel86@gmail.com">메일 앱으로 보내기</a>
+              <button type="button" class="btn btn-outline btn-sm" id="inlineCopyBtn">내용 복사</button>
+            </div>
+            <p class="modal-status" id="inlineStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo logo-light" href="#top" aria-label="ReplyLab 홈으로">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+              <rect width="32" height="32" rx="9" fill="#1D4ED8"/>
+              <path d="M9 10.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-5.5L12 24v-3.5H9A1.5 1.5 0 0 1 7.5 19v-7A1.5 1.5 0 0 1 9 10.5Z" fill="#fff"/>
+              <path d="M12 15.5h5.4M15.7 13.4l2.2 2.1-2.2 2.1" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="logo-text" data-brand>ReplyLab</span>
+        </a>
+        <p class="footer-desc">인스타 DM·카톡·쇼핑몰 CS를 3초 만에 자동화하는 B2B 스튜디오</p>
+        <a class="footer-email" href="mailto:seednovel86@gmail.com" data-email-link data-email-text>seednovel86@gmail.com</a>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="#problem">해결하는 문제</a>
+        <a href="#how-it-works">작동 방식</a>
+        <a href="#cases">구축 사례</a>
+        <a href="#pricing">요금제</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#contact">무료 진단 문의</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> <span data-brand>ReplyLab</span> (<span data-brand-ko>리플라이랩</span>). All rights reserved.</p>
+      <p>모든 금액 VAT 별도 · 상담·진단 무료</p>
+    </div>
+  </footer>
+
+  <!-- ================= SUMMARY MODAL ================= -->
+  <div class="modal" id="summaryModal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
+      <button class="modal-close" type="button" data-modal-close aria-label="요약 카드 닫기">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <span class="modal-icon" id="modalIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <h2 id="modalTitle">신청서가 정리됐어요</h2>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="summary-card">
+        <div class="summary-head">
+          <span>무료 자동화 진단 신청 요약</span>
+          <span class="summary-tag">ReplyLab</span>
+        </div>
+        <dl class="summary-list" id="summaryList"></dl>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn btn-brand btn-block" id="modalMailBtn" href="mailto:seednovel86@gmail.com">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+          <span id="modalMailLabel">메일 앱으로 보내기</span>
+        </a>
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-outline" id="copySummaryBtn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span>내용 복사</span>
+          </button>
+          <button type="button" class="btn btn-ghost" data-modal-close>닫기</button>
+        </div>
+      </div>
+      <p class="modal-status" id="modalStatus" role="status" aria-live="polite"></p>
+      <p class="modal-footnote">메일 앱이 열리지 않으면 ‘내용 복사’ 후 <a href="mailto:seednovel86@gmail.com" data-email-link data-email-text>seednovel86@gmail.com</a> 로 보내 주세요.</p>
+    </div>
+  </div>
+</body>
+</html>
